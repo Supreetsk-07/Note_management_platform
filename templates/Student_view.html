@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:linear-gradient(135deg,#1e3a8a,#6366f1);font-family:sans-serif}
+.container{
+max-width:480px;margin:30px auto;background:#fff;
+padding:20px;border-radius:18px;animation:fade .6s}
+select{width:100%;padding:12px;border-radius:10px;margin-bottom:15px}
+.note{
+background:#f9fafb;padding:14px;border-radius:14px;margin-bottom:12px}
+a{text-decoration:none;font-weight:600;margin-right:10px}
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>📚 Student Notes</h2>
+
+<form method="GET" id="filterForm">
+<select name="department" id="department">
+<option value="">Select Department</option>
+{% for d in departments %}
+<option value="{{ d.id }}">{{ d.dep_name }}</option>
+{% endfor %}
+</select>
+
+<select name="course" id="course">
+<option value="">Select Course</option>
+{% for c in courses %}
+<option value="{{ c.id }}">{{ c.c_name }}</option>
+{% endfor %}
+</select>
+</form>
+
+{% for note in notes %}
+<div class="note">
+<h4>{{ note.title }}</h4>
+<small>{{ note.created_at|date:"d M Y" }}</small><br><br>
+<a href="{{ note.file.url }}" target="_blank">👀 Preview</a>
+<a href="{{ note.file.url }}" download>⬇ Download</a>
+</div>
+{% empty %}
+<p>No notes found</p>
+{% endfor %}
+</div>
+
+<script>
+document.getElementById("department").addEventListener("change", function(){
+fetch(`/ajax/load-courses/?department=${this.value}`)
+.then(res=>res.json())
+.then(data=>{
+let course=document.getElementById("course");
+course.innerHTML='<option value="">Select Course</option>';
+data.forEach(c=>{
+course.innerHTML+=`<option value="${c.id}">${c.name}</option>`;
+});
+});
+});
+
+document.getElementById("course").addEventListener("change",()=>{
+document.getElementById("filterForm").submit();
+});
+</script>
+
+</body>
+</html>

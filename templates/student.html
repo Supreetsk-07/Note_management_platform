@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    margin:0;
+    background:#eef3fb;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+    background:linear-gradient(90deg,#355caa,#4c79d8);
+    color:white;
+    padding:12px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.profile{
+    display: grid;
+    align-items:center;
+    gap:10px;
+}
+
+.profile img{
+    width:42px;
+    border-radius:50%;
+}
+
+.icons i{
+    margin-left:15px;
+    cursor:pointer;
+}
+
+/* ===== LAYOUT ===== */
+.layout{
+    display:flex;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:230px;
+    background:#1f2f4a;
+    min-height:100vh;
+    padding-top:10px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 18px;
+    color:#ddd;
+    text-decoration:none;
+}
+
+.sidebar a:hover,.sidebar .active{
+    background:#375fdd;
+    color:white;
+}
+
+/* ===== MAIN ===== */
+.main{
+    flex:1;
+    padding:20px;
+}
+
+/* ===== DEPARTMENTS ===== */
+.section-title{
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.departments{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    cursor:pointer;
+}
+
+
+
+.dept-card{
+    min-width:220px;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0px 4px 8px rgba(0,0,0,0.1);
+    cursor:pointer;
+    font-weight:bold;
+}
+.card button:hover {
+    background: #0369A1;     /* darker shade */
+    transform: scale(1.08); /* zoom effect */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== COURSES ===== */
+.courses{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.course-card{
+    padding:18px;
+    color:white;
+    border-radius:15px;
+    box-shadow:0px 5px 12px rgba(0,0,0,0.2);
+}
+
+.course-card button{
+    margin-top:15px;
+    padding:8px 14px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* Colors */
+.blue{background:linear-gradient(135deg,#3a7bd5,#00d2ff);}
+.green{background:linear-gradient(135deg,#11998e,#38ef7d);}
+.red{background:linear-gradient(135deg,#ff416c,#ff4b2b);}
+.purple{background:linear-gradient(135deg,#8e2de2,#4a00e0);}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:768px){
+
+.sidebar{
+    display:none;
+}
+
+.layout{
+    flex-direction:column;
+}
+
+.topbar h2{
+    display:none;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+    <div class="profile">
+        <img src="./123.jpg" alt="User Avatar">
+        <b>Welcome to AcademiGit</b>
+    </div>
+
+    <h2>Student Dashboard</h2>
+
+    <div class="icons">
+       
+    </div>
+</div>
+
+<!-- ===== LAYOUT ===== -->
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a >🏠 Dashboard</a>
+        <a>🏫 Departments</a>
+        <a>📚 My Courses</a>
+        <a>📝 Notes</a>
+        
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="section-title">Departments</div>
+
+        <div class="departments">
+            <div class="dept-card" onclick="loadCourses('cs')">💻 Computer Science</div>
+            <div class="dept-card" onclick="loadCourses('ee')">⚡ Electrical Engineering</div>
+            <div class="dept-card" onclick="loadCourses('me')">⚙ Mechanical Engineering</div>
+            <div class="dept-card" onclick="loadCourses('ce')">🏗 Civil Engineering</div>
+        </div>
+
+        <div class="section-title">My Courses</div>
+
+        <div class="courses" id="courseBox">
+            <div class="course-card blue">
+                <h3>Select Department</h3>
+                <p>Courses will appear here</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+function loadCourses(dept){
+    let box = document.getElementById("courseBox");
+
+    if(dept === "cs"){
+        box.innerHTML = `
+        <div class="course-card blue">
+            <h3>Data Structures</h3>
+            <p>6 Modules</p>
+            <button>View</button>
+        </div>
+
+        <div class="course-card green">
+            <h3>Python Programming</h3>
+            <p>5 Modules</p>
+            <button>View</button>
+        </div>`;
+    }
+
+    else if(dept === "ee"){
+        box.innerHTML = `
+        <div class="course-card purple">
+            <h3>Digital Electronics</h3>
+            <p>5 Modules</p>
+            <button>View</button>
+        </div>`;
+    }
+
+    else if(dept === "me"){
+        box.innerHTML = `
+        <div class="course-card red">
+            <h3>Thermodynamics</h3>
+            <p>7 Modules</p>
+            <button>View</button>
+        </div>`;
+    }
+
+    else if(dept === "ce"){
+        box.innerHTML = `
+        <div class="course-card blue">
+            <h3>Structural Analysis</h3>
+            <p>4 Modules</p>
+            <button>View</button>
+        </div>`;
+    }
+}
+</script>
+
+</body>
+</html>

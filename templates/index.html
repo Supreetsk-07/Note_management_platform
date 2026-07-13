@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademiGit - Login & Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. Variables & Reset --- */
+        :root {
+            --primary: #0e8a93; /* Teal color from image */
+            --primary-dark: #096b72;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            padding: 2rem;
+        }
+
+   
+        /* --- 3. Left Side (Branding) --- */
+        .brand-section {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'Merriweather', serif; /* Serif font like image */
+            font-size: 2.5rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-desc {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+/* 🔥 Full clickable button-like card */
+/* Card container (NO color) */
+.feature-box {
+    flex: 1;
+    cursor: pointer;
+}
+
+/* 🔥 ONLY header looks like button */
+.feature-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    justify-content: center;
+
+    background-color: var(--primary);
+    color: white;
+
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover only header */
+.feature-box:hover .feature-header {
+    background-color: var(--primary-dark);
+}
+
+/* Icon inside header */
+.f-icon {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.4rem;
+    border-radius: 8px;
+}
+
+/* Header text */
+.feature-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: white;
+}
+
+/* 🔕 Description – plain text (no card look) */
+.f-text {
+    margin-top: 0.4rem;
+    text-align: center;
+}
+
+.f-text p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+        /* --- 4. Right Side (Auth Card) --- */
+        .auth-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            background: #f3f4f6;
+            padding: 0.3rem;
+            border-radius: 8px;
+            display: flex;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: white;
+            color: var(--text-main);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 1.25rem; }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        /* Role Radios */
+        .role-group { margin-top: 1rem; margin-bottom: 1.5rem; }
+        
+        .radio-options {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        input[type="radio"] { accent-color: var(--primary); transform: scale(1.1); }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover { background-color: var(--primary-dark); }
+
+        /* Utility to hide elements */
+        .hidden { display: none; }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .container { flex-direction: column; padding: 1rem; gap: 2rem; }
+            .brand-section { text-align: center; }
+            .logo-wrapper { justify-content: center; }
+            .features { justify-content: center; }
+            .auth-card { width: 100%; }
+        }
+        @media (max-width: 600px) {
+
+            .feature-header h4 {
+                font-size: clamp(0.85rem, 3vw, 1rem);
+            }
+
+            /* Optional: icon also slightly smaller */
+            .f-icon {
+                padding: 0.35rem;
+                font-size: 0.9rem;
+            }
+            .container { flex-direction: column; padding: 1rem; gap: 2rem; }
+            .brand-section { text-align: center; }
+            .logo-wrapper { justify-content: center; }
+            .features { justify-content: center; }
+            .auth-card { width: 100%; }
+}           
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand-section">
+            <div class="logo-wrapper">
+                <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h1 class="logo-text">AcademiGit</h1>
+            </div>
+            <p class="brand-desc">
+                A modern platform for faculty to share educational resources and students to access course materials seamlessly.
+            </p>
+            <div class="features">
+                <div class="feature-box" onclick = "goselect()">
+                    <div class="feature-header">
+                        <div class="f-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4>For Faculty</h4>
+                    </div>
+                    <div class="f-text">
+                        <p>Upload and manage course materials</p>
+                    </div>
+                </div>
+                <div class="feature-box" onclick = "goselected()">
+                    <div class="feature-header">
+                        <div class="f-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>For Students</h4>
+                    </div>
+                    <div class="f-text">
+                        <p>Access and download study resources</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        function goselect(){
+            window.location.href = "{% url 'Register' %}";
+        }
+        function goselected(){
+            window.location.href = "{% url 'student_register' %}";
+        }
+    </script>
+    </body>
+</html>
+

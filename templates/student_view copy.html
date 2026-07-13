@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Notes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+    font-family: 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg,#1e3a8a,#6366f1);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 480px;
+    background: #fff;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 18px;
+    animation: fadeUp .6s ease;
+}
+
+h2 {
+    text-align: center;
+    color: #4f46e5;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.note-card {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    animation: fadeUp .4s ease;
+}
+
+.note-card h4 {
+    margin: 0 0 6px;
+}
+
+.note-actions a {
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 12px;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📚 Student Notes</h2>
+
+    <!-- Department -->
+    <form method="GET" id="filterForm">
+        <select name="department" id="department">
+            <option value="">Select Department</option>
+            {% for d in departments %}
+                <option value="{{ d.id }}" {% if request.GET.department == d.id|stringformat:"s" %}selected{% endif %}>
+                    {{ d.dep_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- Course -->
+        <select name="course" id="course">
+            <option value="">Select Course</option>
+            {% for c in courses %}
+                <option value="{{ c.id }}" {% if request.GET.course == c.id|stringformat:"s" %}selected{% endif %}>
+                    {{ c.c_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <!-- Notes -->
+    {% for note in notes %}
+    <div class="note-card">
+        <h4>{{ note.title }}</h4>
+        <small>{{ note.created_at|date:"d M Y" }}</small><br><br>
+
+        <div class="note-actions">
+            <a href="{{ note.file.url }}" target="_blank">👀 Preview</a>
+            <a href="{{ note.file.url }}" download>⬇ Download</a>
+        </div>
+    </div>
+    {% empty %}
+        <p style="text-align:center">No notes available</p>
+    {% endfor %}
+</div>
+
+<script>
+document.getElementById("department").addEventListener("change", function () {
+    fetch(`/ajax/load-courses/?department=${this.value}`)
+    .then(res => res.json())
+    .then(data => {
+        let course = document.getElementById("course");
+        course.innerHTML = `<option value="">Select Course</option>`;
+        data.forEach(c => {
+            course.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+        });
+    });
+});
+
+document.getElementById("course").addEventListener("change", function () {
+    document.getElementById("filterForm").submit();
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My CIE Marks</title>
+<style>
+    body { margin:0; font-family: 'Segoe UI', sans-serif; background: #f1f5f9; }
+    
+    /* Topbar */
+    .topbar { background: linear-gradient(90deg, #355caa, #4c79d8); color: white; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .topbar h2 { margin: 0; font-size: 20px; }
+    
+    /* Back Button */
+    .back-btn { background: #f8fafc; color: #355caa; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.2s; }
+    .back-btn:hover { background: #e2e8f0; }
+
+    /* Main Container */
+    .main { padding: 20px; max-width: 1000px; margin: 0 auto; }
+    
+    /* Table Styling */
+    .table-container { background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); overflow-x: auto; margin-top: 20px; }
+    table { width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; }
+    th { background: #355caa; color: white; padding: 15px; white-space: nowrap; }
+    td { padding: 15px; border-bottom: 1px solid #e2e8f0; }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .topbar { flex-direction: row; gap: 10px; text-align: space-between; }
+        .main { padding: 10px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <h2>📊 CIE Results</h2>
+    <a href="{% url 'student_dashboard' %}" class="back-btn">⬅ Back to Dashboard</a>
+</div>
+
+<div class="main">
+    <div style="margin-bottom: 20px;">
+        <h3 style="color: #1e293b; margin: 0;">Student: {{ student.name }}</h3>
+        <p style="color: #64748b; margin: 5px 0 0 0;">Register ID: {{ student.register_id }}</p>
+    </div>
+
+    {% if my_marks %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Exam Type</th>
+                        <th>Marks Obtained</th>
+                        <th>Max Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mark in my_marks %}
+                    <tr>
+                        <td style="font-weight: bold; color: #334155;">{{ mark.course.c_name }}</td>
+                        <td style="color: #64748b;">{{ mark.exam_type }}</td>
+                        <td style="font-weight: bold; font-size: 16px;">
+                            
+                            {% if mark.marks_obtained < 20 %}
+                                <span style="color: #dc2626;">{{ mark.marks_obtained }}</span>
+                                {% if mark.assignment_file %}
+                                    <div style="margin-top: 8px;">
+                                        <a href="{{ mark.assignment_file.url }}" download 
+                                           style="background: #eab308; color: #000; padding: 5px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: bold; display: inline-block;">
+                                           ⬇️ Download Assignment
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            {% else %}
+                                <span style="color: #16a34a;">{{ mark.marks_obtained }}</span>
+                            {% endif %}
+                            
+                        </td>
+                        <td style="color: #64748b;">{{ mark.max_marks }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div style="background: white; padding: 30px; border-radius: 12px; text-align: center; color: #64748b; font-style: italic; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            No CIE marks have been uploaded for you yet. Check back later!
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

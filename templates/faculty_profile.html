@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Faculty Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+    background:linear-gradient(135deg,#1e3a8a,#6366f1);
+    font-family:'Segoe UI',sans-serif;
+}
+.container{
+    max-width:480px;
+    margin:30px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:20px;
+    animation:fadeUp .6s;
+}
+.container img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+}
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+input{
+    width:95%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#4f46e5;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Faculty Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if profile.profile_img%}
+        <img src="{{ profile.profile_image.url }}" alt="profile">
+    {% else %}
+        <img src="https://via.placeholder.com/150" alt="Profile">
+    {% endif%}
+    <select name="department" id="department" required>
+        <option value="">Select Department</option>
+        {% for d in departments %}
+            <option value="{{ d.id }}">{{ d.dep_name }}</option>
+        {% endfor %}
+    </select>
+
+    <select id="course" name="courses" multiple>
+        <option value="">Select Course</option>
+        {% for c in courses %}
+            <option value="{{ c.id }}">{{ c.c_name }}</option>
+        {% endfor %}
+    </select>
+    <small>Ctrl (Windows) / Cmd (Mac) used to select multiple course</small>
+
+    <input type="file" name="profile_img">
+
+    <button type="submit">Save Profile</button>
+    </form>
+</div>
+<script>
+document.getElementById("department").addEventListener("change", function () {
+    let departmentId = this.value;
+    let courseSelect = document.getElementById("course");
+
+    courseSelect.innerHTML = '<option value="">Loading...</option>';
+
+    fetch(`?department=${departmentId}`)
+        .then(response => response.text())
+        .then(html => {
+            let tempDiv = document.createElement("div");
+            tempDiv.innerHTML = html;
+
+            let newCourseOptions = tempDiv.querySelector("#course").innerHTML;
+            courseSelect.innerHTML = newCourseOptions;
+        });
+});
+</script>
+
+
+</body>
+</html>

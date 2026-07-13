@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Faculty Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+    background: #f5ec86ff;
+    font-family:'Segoe UI',sans-serif;
+}
+.alert {
+    padding: 10px;
+    margin: 10px 0;
+}
+.alert.error {
+    color: red;
+}
+.alert.success {
+    color: green;
+}
+.card{
+    max-width:360px;
+    margin:70px auto;
+    background:linear-gradient(180deg, #f84f4fff, #ffe45bff);
+    padding:25px;
+    border-radius:18px;
+    box-shadow: 0 15px 30px rgba(0,0.5,0,0.5);
+    animation: fadeUp 0.5s ease;
+}
+input,button{
+    width: 90%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+}
+button{
+    background:#4f46e5;
+    width: 90%;
+    color: #ffffffff;
+    border:none;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Mobile */
+@media (max-width: 480px) {
+    .auth-card {
+        width: 90%;
+        padding: 28px 22px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Faculty Login</h2>
+    <form method="POST">
+    {% csrf_token %}
+        <label>Full Name</label>
+        <input name="name" placeholder="Full Name" required>
+        
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Password" required>
+        {% if messages %}
+        {% for message in messages %}
+            <div class="alert {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+        {% endif %}
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body> 
+</html>

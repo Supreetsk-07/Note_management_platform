@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add CIE Marks</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f1f5f9; padding: 40px; }
+        .card { background: white; max-width: 500px; margin: 0 auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input, select { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .alert { padding: 10px; margin-bottom: 20px; border-radius: 8px; color: white; text-align: center; }
+        .alert-success { background: #16a34a; }
+        .alert-error { background: #dc2626; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Add CIE Marks 📝</h2>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <label>Student Register ID</label>
+            <input type="text" name="register_id" placeholder="e.g. 4XX21CS001" required>
+
+            <label>Select Course</label>
+            <select name="course" required>
+                <option value="">-- Choose Course --</option>
+                {% for c in courses %}
+                    <option value="{{ c.id }}">{{ c.c_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Exam Type</label>
+            <input type="text" name="exam_type" placeholder="e.g. Internal 1, Assignment 1" required>
+
+            <label>Marks Obtained</label>
+            <input type="number" step="0.5" name="marks_obtained" required>
+
+            <label>Maximum Marks</label>
+            <input type="number" step="0.5" name="max_marks" value="50" required>
+
+            <label>Remedial Assignment File (Optional - For low marks)</label>
+            <input type="file" name="assignment_file">
+
+            <button type="submit">Submit Marks</button>
+        </form>
+        <br>
+        <a href="{% url 'faculty_dashboard' %}" style="display:block; text-align:center;">Back to Dashboard</a>
+    </div>
+</body>
+</html>

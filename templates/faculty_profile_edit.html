@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Faculty Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+    font-family:'Segoe UI',sans-serif;
+}
+.container{
+    max-width:480px;
+    margin:30px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:20px;
+}
+img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    display:block;
+    margin:0 auto 15px;
+}
+select,input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#4f46e5;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Edit Profile</h2>
+
+    {% if profile.profile_img %}
+        <img src="{{ profile.profile_img.url }}">
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+    <label>Courses</label>
+    <select name="courses" multiple class="form-control">
+    {% for c in courses %}
+        <option value="{{ c.id }}"
+            {% if c in selected_courses %}selected{% endif %}>
+            {{ c.c_name }}
+        </option>
+    {% endfor %}
+    </select>
+
+
+<input type="file" name="profile_img">
+
+<button type="submit">Update Profile</button>
+</form>
+</div>
+<script>
+document.getElementById("department").addEventListener("change", function () {
+    let deptId = this.value;
+
+    fetch(`/faculty/get-courses/?department=${deptId}`)
+      .then(res => res.json())
+      .then(data => {
+        let select = document.querySelector('select[name="courses"]');
+        select.innerHTML = "";
+
+        data.forEach(c => {
+          let opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.c_name;
+          select.appendChild(opt);
+        });
+      });
+});
+</script>
+</body>
+</html>

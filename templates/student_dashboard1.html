@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<style>
+    body { margin:0; font-family: 'Segoe UI', sans-serif; background: #f1f5f9; }
+    
+    /* ===== TOP BAR ===== */
+    .topbar {
+        background: linear-gradient(90deg, #355caa, #4c79d8);
+        color: white;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .student-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .student-profile h4 { margin: 0; font-size: 16px; font-weight: 600; }
+    .student-profile p { margin: 0; font-size: 12px; color: #e0e7ff; }
+
+    /* ===== LAYOUT ===== */
+    .main { padding: 20px; max-width: 1200px; margin: 0 auto; }
+
+    /* ===== SECTIONS ===== */
+    h3 { color: #1e293b; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 30px; }
+
+    /* Announcement Bar Style */
+        .announcement-bar {
+            background-color: #ff9800; /* ಬ್ಯಾಗ್ರೌಂಡ್ ಬಣ್ಣ (Orange) */
+            color: #fff; /* ಅಕ್ಷರದ ಬಣ್ಣ (White) */
+            text-align: center;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            display: block; /* ಇಡೀ ಬಾಕ್ಸ್ ಅನ್ನು ಲಿಂಕ್ ತರಹ ಮಾಡುತ್ತದೆ */
+            text-decoration: none; /* ಅಂಡರ್‌ಲೈನ್ ತೆಗೆಯಲು */
+            transition: background-color 0.3s;
+            position: relative;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Mouse ಮೇಲೆ ಹೋದಾಗ ಬಣ್ಣ ಬದಲಾಗಲು */
+        .announcement-bar:hover {
+            background-color: #e68900;
+            cursor: pointer;
+        }
+
+        /* Icon style (Optional) */
+        .icon {
+            margin-right: 10px;
+        }
+
+    /* Departments */
+    .departments {
+        display: flex;
+        gap: 15px;
+        overflow-x: auto;
+        padding: 10px 0 20px 0;
+    }
+
+    .dept-card {
+        min-width: 150px;
+        background: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        cursor: pointer;
+        font-weight: 600;
+        color: #334155;
+        border: 2px solid transparent;
+        transition: all 0.2s;
+        text-align: center;
+    }
+
+    .dept-card:hover, .dept-card.active {
+        border-color: #2563eb;
+        color: #2563eb;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Courses */
+    .courses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .course {
+        background: white;
+        padding: 15px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 500;
+        color: #475569;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s;
+    }
+
+    .course:hover, .course.active {
+        background: #2563eb;
+        color: white;
+        border-color: #2563eb;
+    }
+
+    /* Notes List */
+    .note {
+        background: white;
+        padding: 15px 20px;
+        border-radius: 12px;
+        margin-top: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid #2563eb;
+    }
+
+    .note-info b { font-size: 16px; color: #1e293b; }
+    .note-info small { color: #64748b; font-size: 13px; display: block; margin-top: 4px; }
+
+    .note-actions { display: flex; gap: 10px; }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        transition: 0.2s;
+    }
+
+    .preview-btn { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+    .preview-btn:hover { background: #dbeafe; }
+
+    .download-btn { background: #22c55e; color: white; }
+    .download-btn:hover { background: #16a34a; }
+
+    /* ===== MODAL (PREVIEW) ===== */
+    .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-box {
+        background: white;
+        width: 80%;
+        max-width: 900px;
+        height: 85vh;
+        margin: 5vh auto;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown { from {transform: translateY(-20px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+
+    .modal-head {
+        background: #f8fafc;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-head h4 { margin: 0; color: #334155; }
+
+    .modal-body {
+        flex: 1;
+        background: #0f172a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    iframe { width: 100%; height: 100%; border: none; }
+    .preview-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    .modal-foot {
+        padding: 15px;
+        text-align: right;
+        background: white;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .close-btn { background: #ef4444; color: white; margin-left: 10px; }
+    .close-btn:hover { background: #dc2626; }
+    .cie-btn { background: #f8fafc; color: #355caa; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.2s; }
+    .cie-btn:hover { background: #e2e8f0; }
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="student-profile">
+        {% if student.profile_img %}
+            <img src="{{ student.profile_img.url }}" class="profile-img">
+        {% else %}
+            <img src="https://ui-avatars.com/api/?name={{ student.name }}&background=random" class="profile-img">
+        {% endif %}
+        <div>
+            <h4>{{ student.name }}</h4>
+            <p>{{ student.department.dep_name }}</p>
+        </div>
+    </div>
+    
+    <div style="font-size:14px; opacity:0.8; margin-top:5px;">AcademiGit Student Portal</div>
+    
+    <div style="margin-top: 10px;">
+        <a href="{% url 'view_CIE_Marks' %}" class="cie-btn">CIE Marks 📊</a>
+    </div>
+</div>
+<div class="main">
+{% if announcement %}
+    <div onclick="showAnnouncement('{{ announcement.image.url }}')" class="announcement-bar" style="cursor: pointer;">
+        📢 {{ announcement.message }}
+    </div>
+{% endif %}
+
+<div style="text-align: right; margin-top: 5px; margin-bottom: 20px;">
+    <a href="{% url 'all_announcements' %}" style="color: #355caa; font-size: 14px; text-decoration: none; font-weight: bold;">
+        View All Announcements ➜
+    </a>
+</div>
+
+
+    <h3>Select Department</h3>
+    <div class="departments">
+        {% for d in departments %}
+            <div class="dept-card" onclick="loadCourses(this, {{ d.id }})">
+                {{ d.dep_name }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div id="courseSection" style="display:none;">
+        <h3>Select Course</h3>
+        <div class="courses" id="courseBox"></div>
+    </div>
+
+    <div id="notesSection" style="display:none;">
+        <h3>Notes Available</h3>
+        <div id="notesBox"></div>
+    </div>
+
+</div>
+
+<div class="modal" id="previewModal">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h4 id="modalTitle">Document Preview</h4>
+            <button class="btn close-btn" onclick="closeModal()">✕</button>
+        </div>
+        
+        <div class="modal-body">
+            <embed id="pdfViewer" type="application/pdf" style="display:none; width:100%; height:75vh;">
+            <embed id="imgViewer" class="preview-img" style="display:none;">
+        </div>
+
+        <div class="modal-foot">
+            <a id="downloadLink" class="btn download-btn" download>Download Original File</a>
+            <button class="btn close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Load Courses
+    function loadCourses(element, deptId) {
+        // Highlight active department
+        document.querySelectorAll('.dept-card').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+
+        fetch(`/student/dept/${deptId}/courses/`)
+        .then(response => response.json())
+        .then(data => {
+            const courseBox = document.getElementById('courseBox');
+            document.getElementById('courseSection').style.display = 'block';
+            document.getElementById('notesSection').style.display = 'none'; // Hide notes if changing dept
+            
+            courseBox.innerHTML = ""; // Clear old courses
+
+            if(data.length === 0) {
+                courseBox.innerHTML = "<p style='color:#64748b; width:100%;'>No courses found.</p>";
+                return;
+            }
+
+            data.forEach(c => {
+                courseBox.innerHTML += `
+                <div class="course" onclick="loadNotes(this, ${c.id})">
+                    ${c.name}
+                </div>`;
+            });
+        })
+        .catch(err => console.error('Error loading courses:', err));
+    }
+
+    // 2. Load Notes
+    function loadNotes(element, courseId) {
+        // Highlight active course
+        document.querySelectorAll('.course').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+
+        fetch(`/student/course/${courseId}/notes/`)
+        .then(response => response.json())
+        .then(data => {
+            const notesBox = document.getElementById('notesBox');
+            document.getElementById('notesSection').style.display = 'block';
+            
+            notesBox.innerHTML = ""; // Clear old notes
+
+            if(data.length === 0) {
+                notesBox.innerHTML = "<p style='color:#64748b; padding:10px;'>No notes uploaded for this course yet.</p>";
+                return;
+            }
+
+            data.forEach(n => {
+                notesBox.innerHTML += `
+                <div class="note">
+                    <div class="note-info">
+                        <b>${n.title}</b>
+                        <small>
+                            Faculty: ${n.faculty} | Date: ${n.date}
+                        </small>
+                    </div>
+                    <div class="note-actions">
+                        <button class="btn preview-btn" onclick="previewNote(${n.id})">
+                            👁 Preview
+                        </button>
+                        <a href="${n.file}" class="btn download-btn" download>
+                            ⬇ Download
+                        </a>
+                    </div>
+                </div>`;
+            });
+        })
+        .catch(err => console.error('Error loading notes:', err));
+    }
+
+    // 3. Preview Logic (Fix for "Preview Agatilla")
+    function previewNote(noteId) {
+    // 1. Fetch JSON data
+    fetch(`/note/api/preview/${noteId}/`)
+    .then(res => {
+        if (!res.ok) throw new Error("Network response was not ok");
+        return res.json();
+    })
+    .then(data => {
+        // 2. Check if file is PDF
+        if (data.file.toLowerCase().endsWith(".pdf")) {
+            // PDF ಆಗಿದ್ದರೆ, ಹೊಸ ಟ್ಯಾಬ್ ನಲ್ಲಿ ಓಪನ್ ಮಾಡಿ (ಇದು Best Method)
+            window.open(data.file, '_blank');
+        } 
+        else {
+            // Image ಆಗಿದ್ದರೆ, ಹಳೆಯ Modal ಬಾಕ್ಸ್ ನಲ್ಲಿ ತೋರಿಸಿ
+            const modal = document.getElementById("modal");
+            const img = document.getElementById("imgViewer");
+            const title = document.getElementById("modalTitle");
+            const downloadBtn = document.getElementById("download");
+            const pdfFrame = document.getElementById("pdf"); // Hide PDF frame
+
+            // Set content
+            title.innerText = data.title;
+            downloadBtn.href = data.file;
+            img.src = data.file;
+            
+            // Show Image, Hide PDF
+            img.style.display = "block";
+            if(pdfFrame) pdfFrame.style.display = "none";
+            
+            // Show Modal
+            modal.style.display = "block";
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("File open agtilla. Please check console.");
+    });
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('previewModal');
+        modal.style.display = 'none';
+        // Stop video/audio/iframe content when closing
+        document.getElementById('pdfViewer').src = "";
+        document.getElementById('imgViewer').src = "";
+    }
+
+    // Close modal if clicking outside the box
+    window.onclick = function(event) {
+        const modal = document.getElementById('previewModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+    function showAnnouncement(imageUrl) {
+        if (!imageUrl || imageUrl === "None" || imageUrl === "") {
+            alert("No image attached to this announcement.");
+            return;
+        }
+
+        const modal = document.getElementById('previewModal');
+        const imgViewer = document.getElementById('imgViewer');
+        const pdfViewer = document.getElementById('pdfViewer');
+        const modalTitle = document.getElementById('modalTitle');
+        const downloadLink = document.getElementById('downloadLink');
+
+        // ಸೆಟ್ಟಿಂಗ್ಸ್
+        modalTitle.innerText = "📢 Announcement / Schedule"; // ಟೈಟಲ್ ಬದಲಾವಣೆ
+        imgViewer.src = imageUrl;      // ಇಮೇಜ್ ಸೆಟ್ ಮಾಡುವುದು
+        downloadLink.href = imageUrl;  // ಡೌನ್‌ಲೋಡ್ ಲಿಂಕ್ ಕೊಡುವುದು
+
+        // PDF ಮುಚ್ಚಿ, ಇಮೇಜ್ ತೋರಿಸಿ
+        pdfViewer.style.display = 'none';
+        imgViewer.style.display = 'block';
+
+        // ಬಾಕ್ಸ್ ಓಪನ್ ಮಾಡಿ
+        modal.style.display = 'block';
+    }
+
+    // ... ಉಳಿದ ಹಳೆಯ ಕೋಡ್ (closeModal ಇತ್ಯಾದಿ) ...
+</script>
+
+</body>
+</html>
